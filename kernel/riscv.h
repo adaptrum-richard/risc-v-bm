@@ -63,7 +63,7 @@ static inline uint64 r_mhartid()
 #define SSTATUS_UPIE (1L << 4) // User Previous Interrupt Enable
 #define SSTATUS_SIE (1L << 1)  // Supervisor Interrupt Enable
 #define SSTATUS_UIE (1L << 0)  // User Interrupt Enable
-#define SSTATUS_UXLEN32 (1 << 32) // u-mode UXLEN = 32bit
+#define SSTATUS_UXLEN32 (1L << 32) // u-mode UXLEN = 32bit
 #define SSTATUS_UXLEN64 (2L << 32) // u-mode UXLEN = 64bit
 #define SSTATUS_UXLEN128 (3L << 32) // u-mode UXLEN = 128bit
 /*

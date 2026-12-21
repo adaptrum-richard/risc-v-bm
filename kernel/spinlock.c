@@ -37,7 +37,7 @@ static inline void lock(struct spinlock *lock)
         "addi %[new_next], %[new_next], 1\n"
         "sc.w %[tmp],%[new_next],(%[lock_next])\n"
         "bnez %2, 1b\n"
-        :[new_next]"=r"(lockval.next), [new_owner]"=r"(lockval.owner), [tmp]"=r"(tmp)
+        :[new_next]"=&r"(lockval.next), [new_owner]"=&r"(lockval.owner), [tmp]"=&r"(tmp)
         :[lock_next]"r"(&lock->next), [lock_owner]"r"(&lock->owner)
         :"memory"
     );
@@ -66,7 +66,7 @@ static inline int try_lock(struct spinlock *lock)
         "sc.w %[tmp],%[new_next],(%[lock_next])\n"
         "bnez %2, 1b\n"
         "2:"
-        :[new_next]"=r"(lockval.next), [new_owner]"=r"(lockval.owner), [tmp]"=r"(tmp), [ret]"=r"(ret)
+        :[new_next]"=&r"(lockval.next), [new_owner]"=&r"(lockval.owner), [tmp]"=&r"(tmp), [ret]"+&r"(ret)
         :[lock_next]"r"(&lock->next), [lock_owner]"r"(&lock->owner)
         :"memory"
     );
